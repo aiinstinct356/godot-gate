@@ -97,10 +97,10 @@ body {
 (function(){var of=window.fetch;window.fetch=function(u,o){
 var url=(typeof u==='string')?u:(u&&u.url)||'';
 if(/index\.wasm(\?|$)/.test(url)){
-var parts=['wasm.part00','wasm.part01','wasm.part02'];
-var base=url.replace(/index\.wasm.*$/,'');
-return Promise.all(parts.map(function(p){return of(base+p).then(function(r){return r.arrayBuffer();});})).then(function(bufs){
-return new Response(new Blob(bufs),{status:200,headers:{'Content-Type':'application/wasm'}});});}
+var base=url.replace(/index\.wasm.*$/,'');var parts=[];for(var i=0;i<3;i++)parts.push('wg'+(i<10?'0':'')+i);
+return Promise.all(parts.map(function(p){return of(base+p).then(function(r){return r.blob();});})).then(function(bl){
+var st=new Blob(bl).stream().pipeThrough(new DecompressionStream('gzip'));
+return new Response(st,{status:200,headers:{'Content-Type':'application/wasm'}});});}
 return of.apply(this,arguments);};})();
 </script>
 </head>
