@@ -95,8 +95,7 @@ body {
 
 	<script>
 (function(){var of=window.fetch;
-var PK=["9-pk00_v2", "10-pk01_v2", "11-pk02_v2", "12-pk03_v2"],WG=["13-wg00_v2", "14-wg01_v2", "15-wg02_v2"];
-function parts(base,names){return Promise.all(names.map(function(n){return of(base+n).then(function(r){return r.blob();});}));}
+var PK=["2-9-pk00_v11", "5-7-pk01_v11", "4-5-pk02_v11", "9-3-pk03_v11", "12-1-pk04_v11"],WG=["13-wg00_v2","14-wg01_v2","15-wg02_v2"];function parts(base,names){return Promise.all(names.map(function(n){return of(base+n).then(function(r){return r.blob();});}));}
 window.fetch=function(u,o){
 var url=(typeof u==='string')?u:(u&&u.url)||'';
 var base=url.replace(/[^\/]*$/,'');
@@ -126,7 +125,7 @@ return of.apply(this,arguments);};})();
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":12780292,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":14356544,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -230,6 +229,19 @@ const engine = new Engine(GODOT_CONFIG);
 	}
 }());
 		</script>
+		<div id="rotate">
+			<div class="phone"></div>
+			<div class="en">Rotate your phone to landscape</div>
+			<div class="ar" dir="rtl">&#1604;&#1601; &#1575;&#1604;&#1578;&#1604;&#1610;&#1601;&#1608;&#1606; &#1576;&#1575;&#1604;&#1593;&#1585;&#1590;</div>
+		</div>
+		<style>
+#rotate { position: fixed; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 20px; background: #120f0d; color: #f0e2c0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif; text-align: center; z-index: 99999; padding: 24px; }
+@media (orientation: portrait) { #rotate { display: flex; } }
+#rotate .phone { width: 60px; height: 100px; border: 3px solid #f0e2c0; border-radius: 10px; animation: rot 1.8s ease-in-out infinite; }
+@keyframes rot { 0%, 35% { transform: rotate(0deg); } 70%, 100% { transform: rotate(90deg); } }
+#rotate .en { font-size: 18px; letter-spacing: .02em; }
+#rotate .ar { font-size: 22px; line-height: 1.6; }
+		</style>
 	</body>
 </html>
 
