@@ -95,16 +95,17 @@ body {
 
 	<script>
 (function(){var of=window.fetch;
-function parts(base,pre,n){var a=[];for(var i=0;i<n;i++)a.push(of(base+pre+(i<10?'0':'')+i).then(function(r){return r.blob();}));return Promise.all(a);}
+var PK=["9-pk00_v2", "10-pk01_v2", "11-pk02_v2", "12-pk03_v2"],WG=["13-wg00_v2", "14-wg01_v2", "15-wg02_v2"];
+function parts(base,names){return Promise.all(names.map(function(n){return of(base+n).then(function(r){return r.blob();});}));}
 window.fetch=function(u,o){
 var url=(typeof u==='string')?u:(u&&u.url)||'';
 var base=url.replace(/[^\/]*$/,'');
 if(/index\.wasm(\?|$)/.test(url)){
-return parts(base,'wg',3).then(function(bl){
+return parts(base,WG).then(function(bl){
 var st=new Blob(bl).stream().pipeThrough(new DecompressionStream('gzip'));
 return new Response(st,{status:200,headers:{'Content-Type':'application/wasm'}});});}
 if(/index\.pck(\?|$)/.test(url)){
-return parts(base,'pk',4).then(function(bl){return new Response(new Blob(bl),{status:200,headers:{'Content-Type':'application/octet-stream'}});});}
+return parts(base,PK).then(function(bl){return new Response(new Blob(bl),{status:200,headers:{'Content-Type':'application/octet-stream'}});});}
 return of.apply(this,arguments);};})();
 	</script>
 	</head>
@@ -125,7 +126,7 @@ return of.apply(this,arguments);};})();
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":12656696,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":12780292,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
